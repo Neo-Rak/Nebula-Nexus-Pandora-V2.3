@@ -161,14 +161,14 @@ export default class CodexScene extends Phaser.Scene {
 
     // Content
     const content = this.add.text(margin, meta.y + meta.height + 20, story.content, {
-      fontSize: '18px', color: '#dddddd', wordWrap: { width: contentWidth }, lineSpacing: 6
+      fontSize: '18px', color: '#dddddd', wordWrap: { width: contentWidth }
     }).setOrigin(0, 0);
     this.dynamicContentElements.push(content);
 
     // Artefact Info
     const artefactInfo = `Artefact: ${story.artefactName || 'None'}\nDescription: ${story.artefactDescription || 'N/A'}`;
     const artefact = this.add.text(margin, content.y + content.height + 20, artefactInfo, {
-      fontSize: '16px', color: '#aaccaa', wordWrap: { width: contentWidth }, lineSpacing: 3
+      fontSize: '16px', color: '#aaccaa', wordWrap: { width: contentWidth }
     }).setOrigin(0, 0);
     this.dynamicContentElements.push(artefact);
 
