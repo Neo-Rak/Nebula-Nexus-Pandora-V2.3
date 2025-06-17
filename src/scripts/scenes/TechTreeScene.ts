@@ -38,16 +38,18 @@ export default class TechTreeScene extends Phaser.Scene {
       if (tech.ui) {
         tech.requirements.forEach(reqId => {
           const requiredTech = TechTree.getTech(reqId); // Use getTech to get a single node
-          if (requiredTech?.ui) {
+          if (requiredTech && requiredTech.ui) { // Check requiredTech and requiredTech.ui
             // Assuming nodeWidth/Height from below for better centering of lines
             const nodeWidth = 200;
             const nodeHeight = 100;
-            lineGraphics.strokeLineShape(new Phaser.Geom.Line(
-              tech.ui.x + nodeWidth / 2,
-              tech.ui.y + nodeHeight / 2,
-              requiredTech.ui.x + nodeWidth / 2,
-              requiredTech.ui.y + nodeHeight / 2
-            ));
+            if (tech.ui) { // Add explicit check
+              lineGraphics.strokeLineShape(new Phaser.Geom.Line(
+                tech.ui.x + nodeWidth / 2,
+                tech.ui.y + nodeHeight / 2,
+                requiredTech.ui.x + nodeWidth / 2,
+                requiredTech.ui.y + nodeHeight / 2
+              ));
+            }
           }
         });
       }
