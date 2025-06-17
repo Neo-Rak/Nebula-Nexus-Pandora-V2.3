@@ -17,10 +17,11 @@ const config = {
   },
   scene: [PreloadScene, MainScene],
   physics: {
-    default: 'arcade',
-    arcade: {
-      debug: false,
-      gravity: { y: 400 }
+    default: 'matter',
+    matter: {
+      debug: true, // Enable debug for Matter.js
+      gravity: { y: 0.5 }, // Adjust gravity for Matter.js
+      enableSleep: true // Optional: performance optimization
     }
   }
 }
