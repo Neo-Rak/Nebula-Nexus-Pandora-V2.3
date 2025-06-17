@@ -87,7 +87,12 @@ $ npm run serve
 
 Change the **gameName** in /webpack/webpack.common.js.
 
-All your game code lies inside the **/src/scripts** folder. All assets need to be inside the **/src/assets** folder in order to get copied to /dist while creating the production build. Do not change the name of the index.html and game.ts files.
+### Directory Structure Highlights
+
+-   **/src/scripts/**: This is where all your TypeScript game logic resides. It includes the main game configuration (`game.ts`), scene definitions (within `src/scripts/scenes/`), and game object classes (within `src/scripts/objects/`).
+-   **/src/assets/**: All static assets for your game should be placed here. This directory is copied to the `/dist` folder during the production build. It contains various subdirectories, a significant number of which are pre-packaged [Kenney asset packs](https://kenney.nl/assets) (e.g., `pixel-ui`, `platformer-characters`, `space-shooter-redux`, `isometric-blocks`, and many more). When referencing these assets in your code, the path will typically start with `assets/...`.
+
+Do not change the name of the `index.html` (in `/src`) and `game.ts` (in `/src/scripts`) files, as they are entry points for the template.
 
 ## enable3d
 

@@ -9,6 +9,9 @@ export default class MainScene extends Phaser.Scene {
   }
 
   create() {
+    // Set up Matter.js world bounds
+    this.matter.world.setBounds(0, 0, this.cameras.main.width, this.cameras.main.height)
+
     new PhaserLogo(this, this.cameras.main.width / 2, 0)
     this.fpsText = new FpsText(this)
 
