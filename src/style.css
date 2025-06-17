@@ -1,0 +1,16 @@
+/* src/style.css */
+@font-face {
+    font-family: 'Kenney Blocks';
+    src: url('assets/fonts/Kenney Blocks.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    margin: 0;
+    background-color: #333; /* Added a default dark background for the page */
+}
+
+canvas {
+    display: block; /* Prevents scrollbars if canvas is inline */
+}
