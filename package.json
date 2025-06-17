@@ -42,6 +42,7 @@
     "phaser": "^3.55.2"
   },
   "devDependencies": {
+    "@types/jest": "^30.0.0",
     "@yandeu/prettier-config": "^0.0.3",
     "copy-webpack-plugin": "^10.1.0",
     "html-webpack-plugin": "^5.5.0",

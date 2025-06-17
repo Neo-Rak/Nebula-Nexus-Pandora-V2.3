@@ -219,12 +219,12 @@ export default class PlanetScene extends Phaser.Scene {
     }).setOrigin(0.5, 0.5).setScrollFactor(0);
 
     const contentText = this.add.text(bgX + 20, bgY + 80, story.content, {
-      fontSize: '16px', color: '#eeeeee', wordWrap: { width: bgWidth - 40 }, lineSpacing: 5
+      fontSize: '16px', color: '#eeeeee', wordWrap: { width: bgWidth - 40 }
     }).setScrollFactor(0);
 
     const artefactText = this.add.text(bgX + 20, bgY + bgHeight - 70, // Adjusted Y for more space
       `Artefact: ${story.artefactName || 'None'}\nDesc: ${story.artefactDescription || 'N/A'}`,
-      { fontSize: '14px', color: '#aaccaa', wordWrap: {width: bgWidth - 40}, lineSpacing: 3 }
+      { fontSize: '14px', color: '#aaccaa', wordWrap: {width: bgWidth - 40} }
     ).setScrollFactor(0);
 
     const bestiaryText = this.add.text(bgX + 20, bgY + bgHeight - 35, // Adjusted Y
