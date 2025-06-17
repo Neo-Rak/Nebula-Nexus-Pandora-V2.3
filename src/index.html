@@ -26,6 +26,8 @@
 
     <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
 
+    <link rel="stylesheet" href="style.css">
+
     <title><%= htmlWebpackPlugin.options.gameName %></title>
     <style>
       html,
@@ -39,13 +41,13 @@
     <noscript>Please enable javascript to continue using this application.</noscript>
 
     <!-- installs the serviceWorker -->
-    <!-- <script>
+    <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js')
+          navigator.serviceWorker.register('./sw.js') // Path relative to index.html location in built output
         })
       }
-    </script> -->
+    </script>
   </head>
   <body>
     <div id="phaser-game"></div>

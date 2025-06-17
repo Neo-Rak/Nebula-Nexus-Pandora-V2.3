@@ -1,6 +1,9 @@
 import 'phaser'
-import MainScene from './scenes/mainScene'
-import PreloadScene from './scenes/preloadScene'
+import UniverseScene from './scenes/UniverseScene';
+import PreloadScene from './scenes/preloadScene';
+import PlanetScene from './scenes/PlanetScene';
+import CodexScene from './scenes/CodexScene';
+import TechTreeScene from './scenes/TechTreeScene';
 
 const DEFAULT_WIDTH = 1280
 const DEFAULT_HEIGHT = 720
@@ -15,7 +18,7 @@ const config = {
     width: DEFAULT_WIDTH,
     height: DEFAULT_HEIGHT
   },
-  scene: [PreloadScene, MainScene],
+  scene: [PreloadScene, UniverseScene, PlanetScene, CodexScene, TechTreeScene],
   physics: {
     default: 'matter',
     matter: {
