@@ -44,6 +44,21 @@ The game alternates between sandbox freedom and engaging ludic objectives, aimin
 *   Built with **Phaser 3**, **TypeScript**, and **Webpack**.
 *   Utilizes **Kenney Assets** for a cohesive visual style.
 
+### 🔢 État des composants essentiels (sur base README + contexte donné)
+
+| Composant                        | Statut     | Commentaire                                                              |
+| -------------------------------- | ---------- | ------------------------------------------------------------------------ |
+| Phaser 3 + TS + Webpack          | ✅ En place | Starter fonctionnel et structure de projet claire.                       |
+| Vue Univers (Galaxie)            | ✅ En place | `UniverseScene.ts` et `GalaxyEngine.ts` fonctionnels. Génération simple. |
+| Vue Planète isométrique          | ✅ En place | `PlanetScene.ts` et `PlanetEngine.ts` avec rendu iso. Assets basiques.   |
+| IA Narration (Gemini)            | 🟡 Partiel  | `IAStoryGenerator.ts` existe mais utilise du contenu codé en dur (pas de vraie IA). |
+| Codex                            | ✅ En place | `CodexScene.ts` fonctionnel, affiche les histoires générées.             |
+| Arbre Technologique              | ✅ En place | `TechTreeScene.ts` et `TechTree.ts` fonctionnels.                        |
+| Génération Procédurale (planète) | ✅ En place | `PlanetEngine.ts` génère données (altitude, biome) avec `Math.random()`. |
+| Génération Procédurale (galaxie) | ✅ En place | `GalaxyEngine.ts` génère données (position, couleur) avec `Math.random()`.|
+| Intégration assets Kenney        | 🟡 Partiel  | `kenneyAssets.ts` définit les assets. Utilisation basique dans le rendu.  |
+| PWA (manifest, SW)               | ✅ En place | Fichiers `manifest.json` et `sw.js` présents et configurés.              |
+
 ## Preview
 
 [A screenshot of Nebula Nexus Pandora will be added here when available.]
@@ -84,6 +99,54 @@ $ npm run serve # If serve script is configured, e.g., using 'serve' package
     *   `objects/`: Reusable game objects (not extensively used yet beyond template defaults).
 *   **/src/assets/**: Static game assets (images, audio, fonts), including many Kenney asset packs.
 *   **/pwa/**: PWA specific files like `manifest.json` and `sw.js`.
+
+### Arborescence du Projet (`src/`)
+
+```
+src/
+├── assets/
+│   ├── alien-ufo/             # Assets for alien UFOs (PNG, Spritesheets, Vector)
+│   ├── backround-elements/    # Background elements (PNG, Spritesheets, Vector)
+│   ├── fonts/                 # Font files (e.g., Kenney Blocks.ttf)
+│   ├── img/                   # General images (e.g., phaser-logo.png)
+│   ├── isometric-blocks/      # Isometric block assets (PNG, Spritesheets, Vector)
+│   ├── on-screen-controls/    # On-screen control assets (Sprites, Spritesheets, Vector)
+│   ├── pixel-ui/              # Pixel UI assets (9-Slice, Spritesheet)
+│   ├── planets/               # Planet part assets (Parts, Planets)
+│   ├── platformer-art-extended-enemies/ # Extended platformer enemies (Alien sprites, Enemy sprites, Spritesheets)
+│   ├── platformer-bricks/     # Platformer brick assets (PNG, Tilesheet, Vector)
+│   ├── platformer-characters/ # Platformer character assets (PNG, Vector)
+│   ├── simple-space/          # Simple space assets (PNG, Spritesheet, Tilesheet, Vector)
+│   ├── smoke-particles/       # Smoke particle assets (PNG)
+│   ├── space-shooter-redux/   # Space shooter assets (Backgrounds, Bonus, PNG, Spritesheet, Vector)
+│   └── tiny-town/             # Tiny town assets (Tilemap, Tiles)
+├── favicon.ico
+├── index.html                 # Main HTML entry point
+├── scripts/
+│   ├── engines/
+│   │   ├── GalaxyEngine.ts
+│   │   ├── PlanetEngine.test.ts
+│   │   └── PlanetEngine.ts
+│   ├── game.ts                # Main Phaser game configuration and startup
+│   ├── generators/
+│   │   ├── IAStoryGenerator.test.ts
+│   │   └── IAStoryGenerator.ts
+│   ├── kenneyAssets.ts        # Definitions and paths for Kenney assets
+│   ├── objects/
+│   │   ├── fpsText.ts
+│   │   └── phaserLogo.ts
+│   ├── scenes/
+│   │   ├── CodexScene.ts
+│   │   ├── PlanetScene.ts
+│   │   ├── TechTreeScene.ts
+│   │   ├── UniverseScene.ts
+│   │   ├── mainScene.ts       # Main game scene (template default, might be extended)
+│   │   └── preloadScene.ts    # Scene for preloading assets
+│   └── systems/
+│       ├── TechTree.test.ts
+│       └── TechTree.ts
+└── style.css                  # Main stylesheet
+```
 
 ## Progressive Web App (PWA)
 
